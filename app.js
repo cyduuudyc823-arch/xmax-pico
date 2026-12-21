@@ -1,5 +1,5 @@
 import {toggleSettings} from './frames.js?v=13'
-import {describe} from './errors.js'
+import {describe} from './errors.js?v=14'
 import catalog from './catalog.js'
 let popup=null,localCamera=null
 const $=id=>document.getElementById(id)||popup&&panel.querySelector("#"+id)
@@ -105,14 +105,31 @@ function report(error,phase){
  $('err').textContent='上次错误 · '+message
  say(message)
 }
+let region='china'
+const regions=document.querySelectorAll('#regions button')
+for(const button of regions)button.onclick=()=>{
+ if(button.dataset.region===region)return
+ region=button.dataset.region
+ const china=region==='china'
+ for(const b of regions)b.setAttribute('aria-pressed',String(b===button))
+ $('platform').href=china?'https://platform.xmaxai.com/':'https://platform.xmax.ai/model?mode=CharX&tab=realtime'
+ $('platform').textContent=china?'打开国内站 ↗':'打开海外站 ↗'
+ $('key').placeholder=china?'请输入国内站 API Key':'请输入海外站 API Key'
+ $('key').value=$('result').textContent=$('err').textContent=''
+ $('key').type='password'
+ $('eye').ariaLabel='显示密钥'
+}
+function lockGate(locked){
+ for(const control of $('gate').querySelectorAll('button,input'))control.disabled=locked
+}
 function clientFor(key){
- return new sdk.XmaxClient(new sdk.XmaxConfiguration({apiKey:key,environment:sdk.XmaxEnvironment.global,loggerOptions:sdk.XmaxLoggerOption.none}))
+ return new sdk.XmaxClient(new sdk.XmaxConfiguration({apiKey:key,environment:sdk.XmaxEnvironment[region],loggerOptions:sdk.XmaxLoggerOption.none}))
 }
 $('key').oninput=()=>{$('result').textContent='';$('err').textContent=''}
 $('verify').onclick=async()=>{
  const key=$('key').value.trim()
  if(!key){$('key').focus();$('result').textContent='请先输入 API Key';return}
- $('verify').disabled=$('enter').disabled=$('sample').disabled=$('cameraOnly').disabled=true
+ lockGate(true)
  $('result').textContent='正在向 XMAX 查询积分…'
  try{
   sdk=await import('./sdk/index.js')
@@ -121,7 +138,7 @@ $('verify').onclick=async()=>{
  }catch(e){$('result').textContent=describe(e,'余额查询')}
  finally{
   if(key!==$('key').value.trim())$('result').textContent=''
-  $('verify').disabled=$('enter').disabled=$('sample').disabled=$('cameraOnly').disabled=false
+  lockGate(false)
  }
 }
 function waitForVideo(video){
@@ -196,7 +213,7 @@ $('gate').onsubmit=async e=>{
  e.preventDefault()
  const key=$('key').value.trim()
  if(!key)return
- $('verify').disabled=$('enter').disabled=$('sample').disabled=$('cameraOnly').disabled=true;$('err').textContent='请允许浏览器使用摄像头…'
+ lockGate(true);$('err').textContent='请允许浏览器使用摄像头…'
  try{
   sdk=await import('./sdk/index.js')
   const client=clientFor(key)
@@ -225,7 +242,7 @@ $('gate').onsubmit=async e=>{
   if(view){view.detach();view=null}
   await rt?.close().catch(()=>{});rt=stream=null
   $('err').textContent=cameraError(e)
- }finally{$('verify').disabled=$('enter').disabled=$('sample').disabled=$('cameraOnly').disabled=false}
+ }finally{lockGate(false)}
 }
 function finish(){
  dock()
@@ -335,8 +352,7 @@ function cameraError(e){
  return describe(e,'启动摄像头')
 }
 $('cameraOnly')?.addEventListener('click',async()=>{
- const controls=[...$('gate').querySelectorAll('button')]
- controls.forEach(b=>b.disabled=true)
+ lockGate(true)
  $('err').textContent='请允许浏览器使用摄像头…'
  try{
   localCamera=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})
@@ -346,7 +362,7 @@ $('cameraOnly')?.addEventListener('click',async()=>{
  }catch(e){
   localCamera?.getTracks().forEach(t=>t.stop());localCamera=null
   $('err').textContent=cameraError(e)
- }finally{controls.forEach(b=>b.disabled=false)}
+ }finally{lockGate(false)}
 })
 $('flip').onclick=async()=>{
  if(busy){say('请等待生成完成或先暂停');return}

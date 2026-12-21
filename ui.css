@@ -104,3 +104,12 @@ form{max-width:415px}small{color:#baaaff;letter-spacing:2px;font-size:11px;font-
  #panel #topics button{padding-inline:5px;font-size:12px}
  #panel #filter{padding-inline:4px;font-size:12px}
 }
+
+#regions,.keyRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+#regions{margin:22px 0 16px}
+#regions div{display:flex;padding:4px;border-radius:24px;background:#ffffff0c;border:1px solid #ffffff24}
+#regions button{color:#cec9db;min-width:80px;padding:9px 14px}
+#regions [aria-pressed=true]{color:#211b32;background:#e4dcff;font-weight:600;box-shadow:0 2px 8px #0002}
+.keyRow{margin-bottom:10px}
+.keyRow label{margin:0}
+@media(max-width:380px){#regions button{min-width:64px;padding:9px 10px}}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XMAX · 空间变装体验</title><link rel="stylesheet" href="ui.css?v=13"><link rel="icon" href="data:,">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XMAX · 空间变装体验</title><link rel="stylesheet" href="ui.css?v=14"><link rel="icon" href="data:,">
 <link rel="stylesheet" href="frames.css?v=13"><body>
 <header><img src="logo.svg" alt="XMAX AI"><i></i> Spatial Studio <span id="badge">PICO SPACE PRO　 /　 WEB DEMO</span></header>
 <main id="home">
@@ -9,8 +9,12 @@
 <small>✦　XMAX REALTIME　 /　 X2.2</small>
 <h1>空间变装体验</h1>
 <p>用摄像头实时换人、试穿新造型，在浏览器里体验空间交互。</p>
-<label for="key">XMAX API Key <a href="https://platform.xmax.ai/model?mode=CharX&tab=realtime" target="_blank" rel="noreferrer">打开 XMAX 平台 ↗</a></label>
-<div class="field"><input type="password" required id="key" autocomplete="off" spellcheck="false" placeholder="输入你的 API Key"><button type="button" id="eye" aria-label="显示密钥"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M2 12 Q12 -3 22 12 Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div id="regions" role="group" aria-label="服务区域">
+<span>服务区域</span>
+<div><button type="button" data-region="china" aria-pressed="true">中国大陆</button><button type="button" data-region="global" aria-pressed="false">海外</button></div>
+</div>
+<div class="keyRow"><label for="key">XMAX API Key</label><a id="platform" href="https://platform.xmaxai.com/" target="_blank" rel="noreferrer">打开国内站 ↗</a></div>
+<div class="field"><input type="password" required id="key" autocomplete="off" spellcheck="false" placeholder="请输入国内站 API Key"><button type="button" id="eye" aria-label="显示密钥"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M2 12 Q12 -3 22 12 Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 <div id="privacy">密钥仅在本次演示中使用。选择素材后，摄像头画面将发送至 XMAX 处理，可能消耗账户额度。收起面板不会停止生成，右上角暂停键停止生成并恢复原画，右上角电源键结束体验。请先取得出镜者同意。</div>
 <button type="button" id="verify">检查密钥和余额</button><div id="result" role="status"></div><button class="primary" id="enter">开启摄像头体验　→</button>
 <button type="button" id="cameraOnly">只看摄像头 · 无需密钥</button>
@@ -60,4 +64,4 @@
 <svg viewBox="0 0 24 24"><g id="gridIcon"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></g><path id="downIcon" d="m5 9 7 7 7-7"/></svg>
 </button>
 </section>
-<script type="module" src="app.js?v=13"></script></body></html>
+<script type="module" src="app.js?v=14"></script></body></html>
